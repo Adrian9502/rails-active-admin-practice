@@ -6,7 +6,779 @@
 /* Import Inter from Google Fonts */
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 
-/* Set Inter as default font */
-body {
+/* ========================================
+   VARIABLES & THEME COLORS
+   ======================================== */
+$primary-color: #1e40af;
+$primary-hover: #2563eb;
+$success-color: #22c55e;
+$warning-color: #f97316;
+$danger-color: #ef4444;
+$light-gray: #f3f4f6;
+$border-gray: #e5e7eb;
+
+/* ========================================
+   HEADER
+   ======================================== */
+.active_admin #header {
+  background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+  color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 1rem 2rem;
+}
+
+#header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Header tabs/navigation */
+#tabs {
+  background-color: transparent;
+
+  > ul > li > a {
+    color: rgba(255, 255, 255, 0.8);
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+
+    &:hover {
+      color: white;
+      border-bottom-color: white;
+    }
+  }
+
+  > ul > li.current > a {
+    color: white;
+    border-bottom-color: white;
+    font-weight: 600;
+  }
+}
+
+/* ========================================
+   SIDEBAR
+   ======================================== */
+.active_admin #sidebar {
+  background-color: $light-gray;
+  border-left: 1px solid $border-gray;
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+#sidebar .sidebar_section {
+  background: white;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+#sidebar h3 {
+  color: $primary-color;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+}
+
+/* ========================================
+   TABLES
+   ======================================== */
+.active_admin table.index_table {
+  border: 1px solid $border-gray;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.active_admin table.index_table th {
+  background-color: #f9fafb;
+  font-weight: 600;
+  color: #374151;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  padding: 1rem;
+  border-bottom: 2px solid $border-gray;
+}
+
+.active_admin table.index_table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid $border-gray;
+}
+
+.active_admin table.index_table tbody tr {
+  transition: background-color 0.15s;
+
+  &:hover {
+    background-color: #eff6ff;
+  }
+
+  &:last-child td {
+    border-bottom: none;
+  }
+}
+
+/* Alternating row colors */
+.active_admin table.index_table tbody tr:nth-child(even) {
+  background-color: #fafafa;
+
+  &:hover {
+    background-color: #eff6ff;
+  }
+}
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+.active_admin .action_items .button,
+.active_admin a.button,
+.active_admin input[type="submit"] {
+  background-color: $primary-color;
+  color: white;
+  border-radius: 0.375rem;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  border: none;
+  transition: all 0.2s;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+  &:hover {
+    background-color: $primary-hover;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transform: translateY(-1px);
+  }
+}
+
+/* Secondary button style */
+.active_admin a.button.secondary {
+  background-color: white;
+  color: $primary-color;
+  border: 1px solid $border-gray;
+
+  &:hover {
+    background-color: $light-gray;
+    border-color: $primary-color;
+  }
+}
+
+/* Action buttons in tables */
+.active_admin .table_actions a {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  border-radius: 0.25rem;
+  margin-right: 0.25rem;
+
+  &.view_link {
+    background-color: #3b82f6;
+    color: white;
+  }
+
+  &.edit_link {
+    background-color: #8b5cf6;
+    color: white;
+  }
+
+  &.delete_link {
+    background-color: $danger-color;
+    color: white;
+  }
+}
+
+/* ========================================
+   STATUS TAGS
+   ======================================== */
+.status_tag {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: inline-block;
+}
+
+.status_tag.warning {
+  background-color: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fbbf24;
+}
+
+.status_tag.yes,
+.status_tag.active {
+  background-color: #d1fae5;
+  color: #065f46;
+  border: 1px solid #34d399;
+}
+
+.status_tag.no,
+.status_tag.archived {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #f87171;
+}
+
+/* ========================================
+   FORMS
+   ======================================== */
+.active_admin form fieldset {
+  background: white;
+  border: 1px solid $border-gray;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.active_admin form fieldset legend {
+  color: $primary-color;
+  font-weight: 700;
+  font-size: 1.125rem;
+  padding: 0 0.5rem;
+}
+
+.active_admin form input[type="text"],
+.active_admin form input[type="password"],
+.active_admin form input[type="email"],
+.active_admin form input[type="number"],
+.active_admin form input[type="url"],
+.active_admin form input[type="tel"],
+.active_admin form textarea,
+.active_admin form select {
+  border: 1px solid $border-gray;
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  transition: all 0.2s;
+
+  &:focus {
+    outline: none;
+    border-color: $primary-color;
+    box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+  }
+}
+
+/* ========================================
+   PANELS & ATTRIBUTES TABLE
+   ======================================== */
+.active_admin .panel {
+  border: 1px solid $border-gray;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  margin-bottom: 1.5rem;
+}
+
+.active_admin .panel h3 {
+  background: linear-gradient(to bottom, #f9fafb, #f3f4f6);
+  border-bottom: 1px solid $border-gray;
+  color: $primary-color;
+  font-weight: 700;
+  padding: 1rem 1.5rem;
+  border-radius: 0.5rem 0.5rem 0 0;
+}
+
+.active_admin .attributes_table {
+  border: none;
+
+  th {
+    background-color: #f9fafb;
+    color: #374151;
+    font-weight: 600;
+    width: 200px;
+    padding: 0.75rem 1rem;
+  }
+
+  td {
+    padding: 0.75rem 1rem;
+    border-left: 1px solid $border-gray;
+  }
+
+  tr {
+    border-bottom: 1px solid $border-gray;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}
+
+/* ========================================
+   PAGINATION
+   ======================================== */
+.active_admin .pagination {
+  margin: 1.5rem 0;
+
+  a,
+  span {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid $border-gray;
+    border-radius: 0.375rem;
+    margin: 0 0.25rem;
+    transition: all 0.2s;
+  }
+
+  a:hover {
+    background-color: $primary-color;
+    color: white;
+    border-color: $primary-color;
+  }
+
+  .current {
+    background-color: $primary-color;
+    color: white;
+    border-color: $primary-color;
+  }
+}
+
+/* ========================================
+   FLASH MESSAGES
+   ======================================== */
+.active_admin .flash {
+  border-radius: 0.5rem;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  border-left: 4px solid;
+
+  &.flash_notice {
+    background-color: #d1fae5;
+    border-color: $success-color;
+    color: #065f46;
+  }
+
+  &.flash_error {
+    background-color: #fee2e2;
+    border-color: $danger-color;
+    color: #991b1b;
+  }
+
+  &.flash_alert {
+    background-color: #fef3c7;
+    border-color: $warning-color;
+    color: #92400e;
+  }
+}
+
+/* ========================================
+   FILTERS
+   ======================================== */
+#filters_sidebar_section {
+  .filter_form_field {
+    margin-bottom: 1rem;
+
+    label {
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+  }
+
+  input[type="submit"] {
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  a.clear_filters_btn {
+    display: block;
+    text-align: center;
+    margin-top: 0.5rem;
+    color: #6b7280;
+    font-size: 0.875rem;
+
+    &:hover {
+      color: $primary-color;
+    }
+  }
+}
+
+/* ========================================
+   GLOBAL STYLES
+   ======================================== */
+body,
+.active_admin {
   font-family: "Inter", ui-sans-serif, system-ui;
+  background-color: #fafafa;
+}
+
+.active_admin h1,
+.active_admin h2,
+.active_admin h3 {
+  font-weight: 600;
+}
+
+/* Title bar at top of pages */
+#title_bar {
+  background: white;
+  border-bottom: 1px solid $border-gray;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+  h2 {
+    color: $primary-color;
+  }
+}
+
+/* Main content area */
+#active_admin_content {
+  padding: 2rem;
+}
+
+/* Breadcrumbs */
+.breadcrumb {
+  font-size: 0.875rem;
+  color: #6b7280;
+
+  a {
+    color: $primary-color;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+// ! Custom styling
+
+/* ========================================
+   CUSTOM PRODUCT-SPECIFIC STYLES
+   ======================================== */
+
+/* Custom monospace style for SKU codes */
+.monospace {
+  font-family: "Courier New", monospace;
+  background-color: #f3f4f6;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+/* Product name cell styling */
+.product-name-cell {
+  strong {
+    color: #1e40af;
+    font-size: 1em;
+  }
+}
+
+/* Price cell styling */
+.price-cell {
+  font-size: 1.1em;
+  font-weight: 600;
+  color: #059669;
+}
+
+/* ========================================
+   DASHBOARD WIDGETS (if you use dashboard)
+   ======================================== */
+
+.active_admin .dashboard {
+  .panel {
+    transition: transform 0.2s;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+  }
+}
+
+/* Stat boxes for dashboard */
+.stat_box {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+  .stat_number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1e40af;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat_label {
+    font-size: 0.875rem;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+}
+
+/* ========================================
+   SCOPES (Tabs) STYLING
+   ======================================== */
+
+.active_admin .scopes {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  gap: 0.5rem;
+
+  .scope {
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    transition: all 0.2s;
+    font-weight: 500;
+
+    &:hover {
+      background-color: #eff6ff;
+    }
+
+    &.selected {
+      background-color: #1e40af;
+      color: white;
+    }
+
+    .count {
+      background-color: rgba(0, 0, 0, 0.1);
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      margin-left: 0.5rem;
+    }
+  }
+}
+
+/* ========================================
+   DROPDOWN MENUS
+   ======================================== */
+
+.active_admin .dropdown_menu {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+  ul {
+    padding: 0.5rem 0;
+  }
+
+  li a {
+    padding: 0.5rem 1rem;
+    transition: background-color 0.15s;
+
+    &:hover {
+      background-color: #eff6ff;
+      color: #1e40af;
+    }
+  }
+}
+
+/* ========================================
+   BATCH ACTIONS
+   ======================================== */
+
+.active_admin .batch_actions_selector {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.375rem;
+  padding: 0.5rem 1rem;
+
+  label {
+    font-weight: 500;
+    color: #374151;
+  }
+}
+
+/* ========================================
+   EMPTY STATE
+   ======================================== */
+
+.active_admin .blank_slate {
+  background: white;
+  border: 2px dashed #e5e7eb;
+  border-radius: 0.5rem;
+  padding: 3rem;
+  text-align: center;
+  color: #6b7280;
+
+  h2 {
+    color: #374151;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    margin-bottom: 1.5rem;
+  }
+}
+
+/* ========================================
+   COMMENTS SECTION
+   ======================================== */
+
+.active_admin .comments {
+  .comment {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+
+    .comment_author {
+      font-weight: 600;
+      color: #1e40af;
+    }
+
+    .comment_time {
+      font-size: 0.875rem;
+      color: #6b7280;
+    }
+
+    .comment_body {
+      margin-top: 0.5rem;
+      color: #374151;
+    }
+  }
+}
+
+/* ========================================
+   SEARCH BAR
+   ======================================== */
+
+#title_bar .action_items .search {
+  input[type="text"] {
+    border: 1px solid #e5e7eb;
+    border-radius: 0.375rem;
+    padding: 0.5rem 1rem;
+    min-width: 300px;
+    transition: all 0.2s;
+
+    &:focus {
+      outline: none;
+      border-color: #1e40af;
+      box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+    }
+  }
+}
+
+/* ========================================
+   RESPONSIVE ADJUSTMENTS
+   ======================================== */
+
+@media screen and (max-width: 768px) {
+  .active_admin table.index_table {
+    font-size: 0.875rem;
+
+    th,
+    td {
+      padding: 0.5rem;
+    }
+  }
+
+  #title_bar {
+    flex-direction: column;
+
+    .action_items {
+      margin-top: 1rem;
+    }
+  }
+
+  .active_admin .scopes {
+    flex-direction: column;
+
+    .scope {
+      width: 100%;
+    }
+  }
+}
+
+/* ========================================
+   PRINT STYLES
+   ======================================== */
+
+@media print {
+  .active_admin #header,
+  .active_admin #sidebar,
+  .active_admin .action_items,
+  .active_admin .table_actions {
+    display: none;
+  }
+
+  .active_admin table.index_table {
+    border: 1px solid #000;
+
+    th,
+    td {
+      border: 1px solid #000;
+    }
+  }
+}
+
+/* ========================================
+   CUSTOM ANIMATIONS
+   ======================================== */
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.active_admin .flash {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* ========================================
+   DARK MODE SUPPORT (Optional)
+   ======================================== */
+
+@media (prefers-color-scheme: dark) {
+  // Uncomment if you want to support dark mode
+  // body.active_admin {
+  //   background-color: #1f2937;
+  //   color: #f9fafb;
+  // }
+  // ... add more dark mode styles
+}
+
+/* ========================================
+   CUSTOM UTILITY CLASSES
+   ======================================== */
+
+.text-center {
+  text-align: center;
+}
+.text-right {
+  text-align: right;
+}
+.text-left {
+  text-align: left;
+}
+
+.mt-1 {
+  margin-top: 0.5rem;
+}
+.mt-2 {
+  margin-top: 1rem;
+}
+.mt-3 {
+  margin-top: 1.5rem;
+}
+
+.mb-1 {
+  margin-bottom: 0.5rem;
+}
+.mb-2 {
+  margin-bottom: 1rem;
+}
+.mb-3 {
+  margin-bottom: 1.5rem;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+.font-semibold {
+  font-weight: 600;
+}
+.font-normal {
+  font-weight: 400;
 }
