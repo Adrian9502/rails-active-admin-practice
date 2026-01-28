@@ -68,6 +68,6 @@ group :test do
 end
 # custom gems
 gem "devise"
-gem "activeadmin", "4.0.0.beta19"
+gem "activeadmin", "4.0.0.beta20"
 gem "dartsass-rails"
 gem "activeadmin_assets"
